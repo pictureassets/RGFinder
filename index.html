@@ -6,6 +6,7 @@
     <title>Roblox Game Finder</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- LIBRARY SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
     <style>
@@ -103,26 +104,31 @@
         .show-values .stair-value { opacity: 1; }
     </style>
 </head>
-<body class="font-sans min-h-screen pb-12 relative selection:bg-red-500/30">
+<body class="font-sans min-h-screen pb-6 relative selection:bg-red-500/30">
 
+<!-- LAYOUT UTAMA WEBSITE -->
 <div id="main-page-wrapper" class="block">
     
+    <!-- TOMBOL BANTUAN FAQ -->
     <button id="help-trigger-btn" class="fixed top-4 right-4 md:top-6 md:right-6 w-11 h-11 bg-blue-600 hover:bg-blue-500 text-white rounded-full flex items-center justify-center shadow-lg z-40 transition-all active:scale-95 border border-blue-400/40">
         <i class="fa-solid fa-question text-xl font-bold"></i>
     </button>
 
+    <!-- TOMBOL TRAFFIC (TANGGA) -->
     <button id="traffic-trigger-btn" class="fixed top-16 right-4 md:top-20 md:right-6 w-11 h-11 mt-2 bg-slate-800 hover:bg-slate-700 text-sky-400 rounded-full flex items-center justify-center shadow-lg z-40 transition-all active:scale-95 border border-sky-500/30">
         <i class="fa-solid fa-stairs text-lg font-bold"></i>
     </button>
 
     <div class="max-w-4xl mx-auto p-4 md:p-8">
 
+        <!-- HEADER UTAMA & STATUS ONLINE REAL-TIME -->
         <div class="text-center mb-8 px-4 mt-4 md:mt-0">
             <h1 class="text-3xl md:text-5xl font-black tracking-tighter text-red-500 flex items-center justify-center gap-2.5 flex-wrap">
                 <i class="fa-solid fa-gamepad text-2xl md:text-4xl"></i> <span>Roblox Game Finder</span>
             </h1>
             <p class="text-gray-400 text-sm md:text-base mt-2">Cari game Roblox + Cek R15 & Gears secara transparan</p>
             
+            <!-- BADGE INDIKATOR ONLINE SUPABASE -->
             <div class="mt-4 flex justify-center">
                 <div class="bg-green-500/10 border border-green-500/30 px-4 py-1.5 rounded-full flex items-center gap-2">
                     <div class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></div>
@@ -131,6 +137,7 @@
             </div>
         </div>
 
+        <!-- SEARCH BAR -->
         <div class="relative mb-6 mx-1 md:mx-0">
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
@@ -144,6 +151,7 @@
             <div id="suggestions-box" class="hidden absolute z-50 w-full mt-2 bg-[#252525] border border-[#444] rounded-2xl shadow-2xl max-h-[320px] md:max-h-[420px] overflow-y-auto custom-scrollbar py-2 text-sm md:text-base"></div>
         </div>
 
+        <!-- DETAIL GAME CARD -->
         <div id="game-details-card" class="hidden rounded-3xl overflow-hidden shadow-2xl border border-[#444] mx-1 md:mx-0">
             <div id="detail-hero">
                 <div id="thumb-slider"></div>
@@ -154,7 +162,7 @@
                     <div class="flex items-center gap-3 mb-4 w-full overflow-hidden">
                         <div class="w-14 h-14 md:w-20 md:h-20 rounded-xl overflow-hidden border border-white/10 shadow-xl flex-shrink-0 bg-[#111] relative">
                             <div id="icon-skeleton" class="absolute inset-0 shimmer"></div>
-                            <img id="game-icon" src="" alt="" class="w-full h-full object-cover hidden relative z-10">
+                            <img id="game-icon" src="" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden relative z-10">
                         </div>
                         <div class="flex-1 min-w-0 pr-2">
                             <h2 id="game-title" class="text-base md:text-2xl font-bold leading-tight break-words text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] line-clamp-2"></h2>
@@ -191,6 +199,7 @@
             </div>
         </div>
 
+        <!-- GRID GAME POPULER -->
         <div class="mt-8 mx-1 md:mx-0">
             <h3 class="text-lg md:text-xl font-bold mb-4 flex items-center gap-2 text-gray-200">
                 <i class="fa-solid fa-fire text-orange-500"></i> Game Populer Saat Ini
@@ -198,36 +207,81 @@
             <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
         </div>
 
+        <!-- FOOTER: LOGIN & KEBIJAKAN -->
+        <div class="mt-14 border-t border-[#333] pt-8 pb-4 flex flex-col items-center gap-5 text-center">
+            <!-- Tombol Direct Login Roblox -->
+            <a href="https://www.roblox.com/login" target="_blank" class="text-white bg-[#2a2a2a] hover:bg-[#3a3a3a] border border-[#444] px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2.5 shadow-lg active:scale-95 text-sm md:text-base">
+                <i class="fa-solid fa-arrow-right-to-bracket text-red-500"></i> Login dengan Roblox
+            </a>
+            
+            <!-- Link Kebijakan Privasi & ToS -->
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs md:text-sm text-gray-400 font-medium">
+                <button id="privacy-btn" class="hover:text-white hover:underline transition-all">Kebijakan Privasi</button>
+                <span class="text-gray-600">|</span>
+                <button id="tos-btn" class="hover:text-white hover:underline transition-all">Ketentuan Layanan</button>
+            </div>
+            <p class="text-[10px] text-gray-600 mt-2">© 2026 Roblox Game Finder Open-System.</p>
+        </div>
+
     </div>
 </div>
 
+<!-- MODAL TRAFFIC (GRAFIK TANGGA PENGGUNA) -->
 <div id="traffic-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
     <div class="bg-[#1c1c1c] w-full max-w-md rounded-3xl border border-gray-700 shadow-2xl p-6 relative">
         <button id="close-traffic-btn" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-gray-800 text-gray-400 hover:text-white rounded-full transition-colors">
             <i class="fa-solid fa-xmark"></i>
         </button>
-        
         <h3 class="text-lg font-black text-white mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-chart-simple text-sky-400"></i> Traffic Kunjungan Real-Time
+            <i class="fa-solid fa-chart-simple text-sky-400"></i> Traffic Kunjungan
         </h3>
-        <p class="text-xs text-gray-400 mb-6">Statistik berdasarkan riwayat halaman dimuat (Auto-tracking).</p>
-
+        <p class="text-xs text-gray-400 mb-6">Statistik riwayat halaman dimuat (Auto-tracking).</p>
         <div class="px-2">
             <div class="graph-axes" id="traffic-graph">
                 <div id="traffic-loading-status" class="absolute inset-0 flex items-center justify-center text-xs text-gray-500">
                      <i class="fa-solid fa-circle-notch animate-spin mr-2"></i> Mengkalkulasi data asli...
                 </div>
             </div>
-            
-            <div class="mt-8 text-center bg-sky-500/10 border border-sky-500/20 rounded-xl p-3">
-                <p class="text-[11px] text-sky-300 text-left leading-relaxed">
-                    <i class="fa-solid fa-database"></i> <strong>Sistem Pelacakan Aktif:</strong> Setiap kali halaman ini diakses, sistem mengirim ping ke tabel <code>page_visits</code>. Grafik menghitung total ping harian.
-                </p>
-            </div>
         </div>
     </div>
 </div>
 
+<!-- MODAL KEBIJAKAN PRIVASI -->
+<div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+    <div class="bg-[#1c1c1c] w-full max-w-lg rounded-3xl border border-gray-700 shadow-2xl p-6 md:p-8 relative max-h-[80vh] overflow-y-auto custom-scrollbar">
+        <button id="close-privacy-btn" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-gray-800 text-gray-400 hover:text-white rounded-full transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="text-xl md:text-2xl font-black text-white mb-4 border-b border-[#333] pb-3">
+            <i class="fa-solid fa-shield-halved text-blue-500 mr-2"></i> Kebijakan Privasi
+        </h3>
+        <div class="space-y-4 text-sm text-gray-300 leading-relaxed">
+            <p>Terakhir diperbarui: 26 Maret 2026</p>
+            <p><strong>1. Pengumpulan Data Identitas Anonim</strong><br>Situs ini menggunakan Supabase Real-time Database secara eksklusif untuk fungsi analitik otomatis (Traffic Tracking). Kami hanya mencatat *timestamp* (waktu kunjungan) dan koneksi anonim. Tidak ada data identitas, email, atau username pengguna yang direkam.</p>
+            <p><strong>2. Keamanan Akun Roblox Anda</strong><br>Aplikasi ini <strong>TIDAK PERNAH</strong> meminta kredensial login (password) akun Roblox Anda. Tombol "Login dengan Roblox" yang kami sediakan adalah tautan eksternal (hyperlink) yang langsung mengarahkan Anda ke situs web resmi Roblox (roblox.com) di luar kendali sistem ini.</p>
+            <p><strong>3. Cookie dan Penyimpanan Lokal</strong><br>Situs ini berjalan 100% di sisi klien (Client-side) pada browser perangkat Anda. Kami menggunakan penyimpanan sementara (Memory Cache) untuk memuat gambar ikon game lebih cepat guna menghemat kuota internet Anda, namun kami tidak menyimpan file cookie pelacak jangka panjang.</p>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL KETENTUAN LAYANAN -->
+<div id="tos-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+    <div class="bg-[#1c1c1c] w-full max-w-lg rounded-3xl border border-gray-700 shadow-2xl p-6 md:p-8 relative max-h-[80vh] overflow-y-auto custom-scrollbar">
+        <button id="close-tos-btn" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-gray-800 text-gray-400 hover:text-white rounded-full transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="text-xl md:text-2xl font-black text-white mb-4 border-b border-[#333] pb-3">
+            <i class="fa-solid fa-file-contract text-red-500 mr-2"></i> Ketentuan Layanan
+        </h3>
+        <div class="space-y-4 text-sm text-gray-300 leading-relaxed">
+            <p><strong>1. Keterbatasan Pihak Ketiga & Non-Afiliasi</strong><br>Website <em>Roblox Game Finder</em> ini adalah proyek independen yang dirancang sebagai Sistem Transparansi Terbuka. Situs ini sama sekali <strong>tidak berafiliasi, disponsori, dikelola, atau didukung oleh Roblox Corporation</strong>. Semua hak cipta nama "Roblox" dan aset gambar game dimiliki oleh pencipta aslinya.</p>
+            <p><strong>2. Eksekusi API & Sistem Proxy</strong><br>Kami mengambil informasi ketersediaan R15 dan Allowed Gears dengan mengirimkan permintaan langsung ke database publik Roblox API. Untuk mencegah blokir peramban (CORS), kami merutekan sinyal melalui layanan Proxy Pihak Ketiga (seperti AllOrigins dan CorsProxy). Kami tidak dapat menjamin 100% waktu aktif (uptime) jika layanan proxy eksternal tersebut mengalami gangguan.</p>
+            <p><strong>3. Tanggung Jawab Pengguna</strong><br>Sistem ini disediakan secara gratis "sebagaimana adanya". Segala tindakan modifikasi skrip internal yang berujung pada error atau pemblokiran jaringan oleh aplikasi pihak ketiga (misalnya ekstensi peramban anti-pelacak yang terlampau ketat) sepenuhnya berada di luar tanggung jawab pengembang website ini.</p>
+        </div>
+    </div>
+</div>
+
+<!-- HALAMAN FAQ PENUH -->
 <div id="help-page-wrapper" class="hidden min-h-screen bg-[#121212] w-full z-50 p-4 md:p-8 animate-fade-in">
     <div class="max-w-3xl mx-auto">
         <div class="flex items-center justify-between border-b border-[#333] pb-4 mb-6">
@@ -243,13 +297,13 @@
                 <h5 class="text-white font-bold text-sm md:text-base flex items-start gap-2.5 mb-2.5">
                     <span class="text-blue-500 mt-0.5"><i class="fa-solid fa-circle-info"></i></span> 1. Bagaimana Cara kerja Website Ini?
                 </h5>
-                <p class="text-xs md:text-sm text-gray-400 leading-relaxed pl-6 border-l-2 border-gray-700 ml-2">Website ini bekerja dengan memanfaatkan sistem Proxy Jalur Aman untuk mengambil data dari server Roblox. Sistem menggunakan Debounce mencegah lag dan Full Preload agar transisi berjalan mulus.</p>
+                <p class="text-xs md:text-sm text-gray-400 leading-relaxed pl-6 border-l-2 border-gray-700 ml-2">Website ini bekerja dengan memanfaatkan sistem Proxy Jalur Aman untuk mengambil data dari server Roblox. Sistem menggunakan Batch Request dan Timeout Proxy untuk memastikan loading gambar super cepat tanpa error CORS di browser ketat seperti Edge.</p>
             </div>
             <div class="bg-[#1c1c1c] p-5 rounded-2xl border border-gray-800/80">
                 <h5 class="text-white font-bold text-sm md:text-base flex items-start gap-2.5 mb-2.5">
                     <span class="text-blue-500 mt-0.5"><i class="fa-solid fa-circle-info"></i></span> 2. Apa saja fungsi yang ada di Website ini?
                 </h5>
-                <p class="text-xs md:text-sm text-gray-400 leading-relaxed pl-6 border-l-2 border-gray-700 ml-2">Pencarian game pintar, detektor R15/R6, status Gears, galeri otomatis, grid populer, dan kini dilengkapi sistem analitik Auto-tracking Real-time.</p>
+                <p class="text-xs md:text-sm text-gray-400 leading-relaxed pl-6 border-l-2 border-gray-700 ml-2">Pencarian game pintar, detektor R15/R6, status Gears, galeri otomatis, grid populer, dan dilengkapi sistem analitik Auto-tracking Real-time Supabase.</p>
             </div>
             <div class="bg-[#1c1c1c] p-5 rounded-2xl border border-gray-800/80">
                 <h5 class="text-white font-bold text-sm md:text-base flex items-start gap-2.5 mb-2.5">
@@ -282,12 +336,12 @@ async function jalankanSupabase() {
         
         supabaseInstance = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        // AUTO-TRACKER DATA ASLI
+        // AUTO-TRACKER DATA ASLI KUNJUNGAN
         try {
             await supabaseInstance.from('page_visits').insert([{ visit_time: new Date().toISOString() }]);
         } catch(e) { console.log('Gagal track kunjungan', e); }
 
-        // Fitur Live Presence
+        // Fitur Live Presence Online
         const room = supabaseInstance.channel('roblox-visitors-room');
         const liveCountEl = document.getElementById('live-online-count');
 
@@ -314,64 +368,48 @@ window.addEventListener('load', () => { setTimeout(jalankanSupabase, 800); });
 ========================================= */
 async function fetchDanRenderTrafficGraph() {
     const graphAxes = document.getElementById('traffic-graph');
-    
     if (!supabaseInstance) {
         graphAxes.innerHTML = '<div class="absolute inset-0 flex items-center justify-center text-xs text-red-400">Koneksi Supabase belum siap</div>';
         return;
     }
-
     try {
-        const { data, error } = await supabaseInstance
-            .from('page_visits')
-            .select('visit_time')
-            .order('visit_time', { ascending: true });
-
+        const { data, error } = await supabaseInstance.from('page_visits').select('visit_time').order('visit_time', { ascending: true });
         if (error) throw error;
-
         if (data && data.length > 0) {
             graphAxes.innerHTML = ''; 
-            
             const groupingHarian = {};
             data.forEach(row => {
                 const d = new Date(row.visit_time);
                 const tglFormat = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
                 groupingHarian[tglFormat] = (groupingHarian[tglFormat] || 0) + 1;
             });
-
             const labelTanggal = Object.keys(groupingHarian).slice(-5);
             const nilaiMaksimum = Math.max(...labelTanggal.map(tgl => groupingHarian[tgl]), 1);
 
             labelTanggal.forEach(tgl => {
                 const totalKunjungan = groupingHarian[tgl];
                 const kalkulasiTinggi = (totalKunjungan / nilaiMaksimum) * 100;
-                const formatLabelAngka = totalKunjungan >= 1000 
-                    ? (totalKunjungan / 1000).toFixed(1).replace('.0', '') + 'K' 
-                    : totalKunjungan;
-
+                const formatLabelAngka = totalKunjungan >= 1000 ? (totalKunjungan / 1000).toFixed(1).replace('.0', '') + 'K' : totalKunjungan;
                 const barElement = document.createElement('div');
                 barElement.className = 'stair-bar';
                 barElement.setAttribute('data-height', kalkulasiTinggi + '%');
-                
-                barElement.innerHTML = `
-                    <span class="stair-value">${formatLabelAngka}</span>
-                    <span class="stair-label">${tgl}</span>
-                `;
-                
+                barElement.innerHTML = `<span class="stair-value">${formatLabelAngka}</span><span class="stair-label">${tgl}</span>`;
                 graphAxes.appendChild(barElement);
             });
         } else {
             graphAxes.innerHTML = '<div class="absolute inset-0 flex items-center justify-center text-xs text-gray-400">Tabel page_visits masih kosong</div>';
         }
     } catch (err) {
-        console.error('Gagal memuat grafik riil:', err);
-        graphAxes.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center text-xs text-red-500 px-4 text-center"><span>Gagal baca database.</span><span class="text-[10px] mt-1 text-gray-400">Pastikan tabel "page_visits" sudah dibuat.</span></div>';
+        console.error('Gagal memuat grafik:', err);
+        graphAxes.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center text-xs text-red-500 px-4 text-center"><span>Gagal baca database.</span></div>';
     }
 }
 
 
 /* =========================================
-   LOGIKA UI TRAFFIC (OPEN / CLOSE MODAL)
+   LOGIKA MODAL (TRAFFIC, PRIVACY, TOS)
 ========================================= */
+// Traffic Modal
 const trafficBtn = document.getElementById('traffic-trigger-btn');
 const trafficModal = document.getElementById('traffic-modal');
 const closeTrafficBtn = document.getElementById('close-traffic-btn');
@@ -381,9 +419,7 @@ trafficBtn.addEventListener('click', async () => {
     trafficModal.classList.remove('hidden');
     await fetchDanRenderTrafficGraph();
     setTimeout(() => {
-        document.querySelectorAll('.stair-bar').forEach(bar => {
-            bar.style.height = bar.getAttribute('data-height');
-        });
+        document.querySelectorAll('.stair-bar').forEach(bar => { bar.style.height = bar.getAttribute('data-height'); });
         graphAxes.classList.add('show-values');
     }, 150);
 });
@@ -394,15 +430,31 @@ closeTrafficBtn.addEventListener('click', () => {
     graphAxes.classList.remove('show-values');
 });
 
+// Privacy & ToS Modals
+const privacyBtn = document.getElementById('privacy-btn');
+const privacyModal = document.getElementById('privacy-modal');
+const closePrivacyBtn = document.getElementById('close-privacy-btn');
+
+const tosBtn = document.getElementById('tos-btn');
+const tosModal = document.getElementById('tos-modal');
+const closeTosBtn = document.getElementById('close-tos-btn');
+
+privacyBtn.addEventListener('click', () => privacyModal.classList.remove('hidden'));
+closePrivacyBtn.addEventListener('click', () => privacyModal.classList.add('hidden'));
+
+tosBtn.addEventListener('click', () => tosModal.classList.remove('hidden'));
+closeTosBtn.addEventListener('click', () => tosModal.classList.add('hidden'));
+
 
 /* =========================================
-   LOGIKA ROBLOX GAME FINDER (DENGAN PROXY FALLBACK ANTI-EDGE BLOCK)
+   LOGIKA ROBLOX GAME FINDER (OPTIMASI BYPASS EDGE)
 ========================================= */
 
-// FITUR BARU: Daftar proxy cadangan bebas biaya untuk membypass blokir browser ketat
+// Proxy cadangan anti-block Edge
 const PROXY_LIST = [
+    "https://api.allorigins.win/raw?url=",
     "https://corsproxy.io/?",
-    "https://api.allorigins.win/raw?url="
+    "https://api.codetabs.com/v1/proxy?quest="
 ];
 
 let cache = {};
@@ -443,22 +495,28 @@ function debounce(fn, ms) {
     let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
 }
 
-// LOGIKA BARU: Loop melalui daftar proxy. Kalau satu di-block (seperti di Edge), lanjut ke proxy berikutnya.
+// FETCH PROXY DENGAN HEADER SPOOFING & CACHE NO-STORE UNTUK EDGE
 async function fetchProxy(url, noCache) {
     if (!noCache && cache[url]) return cache[url];
     
     for (let i = 0; i < PROXY_LIST.length; i++) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500); 
+
         try {
-            const targetProxy = PROXY_LIST[i];
-            const r = await fetch(targetProxy + encodeURIComponent(url));
-            if (!r.ok) throw new Error('Proxy error atau diblokir');
-            
+            const r = await fetch(PROXY_LIST[i] + encodeURIComponent(url), { 
+                signal: controller.signal,
+                cache: 'no-store',
+                headers: { 'Accept': 'application/json, text/plain, */*' }
+            });
+            clearTimeout(timeoutId);
+
+            if (!r.ok) throw new Error();
             const d = await r.json();
             if (!noCache) cache[url] = d;
             return d;
         } catch (err) {
-            console.warn(`Proxy ${PROXY_LIST[i]} gagal, mencoba cadangan selanjutnya...`);
-            // Jika ini proxy terakhir di dalam list dan tetap gagal, hentikan
+            clearTimeout(timeoutId);
             if (i === PROXY_LIST.length - 1) return null;
         }
     }
@@ -469,6 +527,8 @@ function makeSlide(url) {
     const s = document.createElement('div');
     s.className = 'slide';
     const img = document.createElement('img');
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer"; // Bypass Edge Tracking Prevention
     img.src = url; img.alt = '';
     s.appendChild(img);
     return s;
@@ -511,14 +571,6 @@ function startSlideTimer() {
 }
 function stopSlideTimer() { if (slideTimer) { clearInterval(slideTimer); slideTimer = null; } }
 
-async function getGameImages(uid, placeId) {
-    const [td, id] = await Promise.all([
-        fetchProxy('https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=' + uid + '&countPerUniverse=10&defaults=true&size=768x432&format=Png&isCircular=false'),
-        fetchProxy('https://thumbnails.roblox.com/v1/places/gameicons?placeIds=' + placeId + '&size=150x150&format=Png&isCircular=false')
-    ]);
-    return { thumbUrls: (td?.data?.[0]?.thumbnails || []).map(t => t.imageUrl).filter(Boolean), iconUrl: id?.data?.[0]?.imageUrl || '' };
-}
-
 function toggleDetailSkeletons(showSkeletons) {
     if (showSkeletons) {
         iconSkeleton.classList.remove('hidden'); creatorSkeleton.classList.remove('hidden');
@@ -541,16 +593,26 @@ async function showGameDetail(game) {
     toggleDetailSkeletons(true);
     gameDetailsCard.classList.remove('hidden'); gameDetailsCard.scrollIntoView({ behavior: 'smooth' });
     
-    const { thumbUrls, iconUrl } = await getGameImages(uid, placeId);
+    const [td, id, res] = await Promise.all([
+        fetchProxy('https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=' + uid + '&countPerUniverse=10&defaults=true&size=768x432&format=Png&isCircular=false'),
+        fetchProxy('https://thumbnails.roblox.com/v1/places/gameicons?placeIds=' + placeId + '&size=150x150&format=Png&isCircular=false'),
+        fetchProxy('https://games.roblox.com/v1/games?universeIds=' + uid, true)
+    ]);
+
+    const iconUrl = id?.data?.[0]?.imageUrl || '';
+    const thumbUrls = (td?.data?.[0]?.thumbnails || []).map(t => t.imageUrl).filter(Boolean);
+
     if (iconUrl) {
         const tempIcon = new Image();
+        tempIcon.referrerPolicy = "no-referrer";
         tempIcon.onload = () => { gameIcon.src = iconUrl; iconSkeleton.classList.add('hidden'); gameIcon.classList.remove('hidden'); };
         tempIcon.onerror = () => iconSkeleton.classList.add('hidden'); tempIcon.src = iconUrl;
     } else { iconSkeleton.classList.add('hidden'); }
     
     if (thumbUrls.length > 0) {
         Promise.all(thumbUrls.map(url => new Promise(resolve => {
-            const tempImg = new Image(); tempImg.onload = () => resolve(url); tempImg.onerror = () => resolve(null); tempImg.src = url;
+            const tempImg = new Image(); tempImg.referrerPolicy = "no-referrer"; 
+            tempImg.onload = () => resolve(url); tempImg.onerror = () => resolve(null); tempImg.src = url;
         }))).then(results => {
             const validUrls = results.filter(url => url !== null);
             thumbLoading.style.display = 'none';
@@ -558,7 +620,6 @@ async function showGameDetail(game) {
         });
     } else { thumbLoading.style.display = 'none'; }
 
-    const res = await fetchProxy('https://games.roblox.com/v1/games?universeIds=' + uid, true);
     const g = res?.data?.[0];
     if (g) {
         gameCreator.textContent = 'by ' + (g.creator?.name || 'Unknown'); creatorSkeleton.classList.add('hidden'); gameCreator.classList.remove('hidden');
@@ -599,20 +660,34 @@ async function searchGames(keyword) {
         const data = await fetchProxy('https://apis.roblox.com/search-api/omni-search?searchQuery=' + encodeURIComponent(keyword) + '&sessionId=r123&pageType=games');
         const games = data?.searchResults?.flatMap(r => r.contents || []) || [];
         suggestionsBox.innerHTML = '';
-        if (!games.length) { suggestionsBox.innerHTML = '<div class="px-5 py-6 text-center text-gray-400">Tidak ada hasil ditemukan.</div>'; } 
-        else {
-            games.slice(0, 10).forEach(g => {
-                const div = document.createElement('div'); div.className = 'suggestion-item flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-colors';
-                const img = document.createElement('img'); img.className = 'w-8 h-8 rounded-lg bg-[#333] object-cover flex-shrink-0';
-                fetchProxy('https://thumbnails.roblox.com/v1/places/gameicons?placeIds=' + g.rootPlaceId + '&size=150x150&format=Png&isCircular=false').then(d => { 
-                    const u = d?.data?.[0]?.imageUrl; if (u) { const tempImg = new Image(); tempImg.onload = () => { img.src = u; }; tempImg.src = u; }
-                });
-                const span = document.createElement('span'); span.className = 'truncate pr-2'; span.textContent = g.name;
-                div.appendChild(img); div.appendChild(span);
-                div.addEventListener('mousedown', e => { e.preventDefault(); showGameDetail(g); });
-                suggestionsBox.appendChild(div);
-            });
+        if (!games.length) { 
+            suggestionsBox.innerHTML = '<div class="px-5 py-6 text-center text-gray-400">Tidak ada hasil ditemukan.</div>'; 
+            return;
+        } 
+        
+        const top10 = games.slice(0, 10);
+        const placeIds = top10.map(g => g.rootPlaceId).join(',');
+        const iconsData = await fetchProxy('https://thumbnails.roblox.com/v1/places/gameicons?placeIds=' + placeIds + '&size=150x150&format=Png&isCircular=false');
+        
+        let iconMap = {};
+        if(iconsData && iconsData.data) {
+            iconsData.data.forEach(item => { iconMap[item.targetId] = item.imageUrl; });
         }
+
+        top10.forEach(g => {
+            const div = document.createElement('div'); div.className = 'suggestion-item flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-colors';
+            const img = document.createElement('img'); img.className = 'w-8 h-8 rounded-lg bg-[#333] object-cover flex-shrink-0'; 
+            img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+            
+            const u = iconMap[g.rootPlaceId];
+            if (u) { img.src = u; }
+
+            const span = document.createElement('span'); span.className = 'truncate pr-2'; span.textContent = g.name;
+            div.appendChild(img); div.appendChild(span);
+            div.addEventListener('mousedown', e => { e.preventDefault(); showGameDetail(g); });
+            suggestionsBox.appendChild(div);
+        });
+        
     } catch { suggestionsBox.innerHTML = '<div class="px-5 py-6 text-center text-red-400">Gagal mencari data.</div>'; }
 }
 
@@ -625,20 +700,32 @@ async function loadPopularGames() {
             const games = data?.searchResults?.flatMap(r => r.contents || []) || [];
             for (const g of games) { if (g.universeId && !seen.has(g.universeId)) { seen.add(g.universeId); allGames.push(g); } }
         }
-        if (!allGames.length) { gamesGrid.innerHTML = '<p class="col-span-full text-center py-12 text-gray-400 text-xs">Gagal memuat game populer.</p>'; return; }
+        if (!allGames.length) { gamesGrid.innerHTML = '<p class="col-span-full text-center py-12 text-gray-400 text-xs">Gagal memuat game populer. Coba matikan Tracking Prevention di Edge.</p>'; return; }
+        
         allGames.sort((a, b) => (b.playerCount || 0) - (a.playerCount || 0)); const top12 = allGames.slice(0, 12);
         gamesGrid.innerHTML = '';
+
+        const placeIds = top12.map(g => g.rootPlaceId).join(',');
+        const iconsData = await fetchProxy('https://thumbnails.roblox.com/v1/places/gameicons?placeIds=' + placeIds + '&size=150x150&format=Png&isCircular=false');
+        
+        let iconMap = {};
+        if (iconsData && iconsData.data) {
+            iconsData.data.forEach(item => { iconMap[item.targetId] = item.imageUrl; });
+        }
+
         top12.forEach(game => {
-            const placeId = game.rootPlaceId; const iid = 'ci-' + placeId;
+            const placeId = game.rootPlaceId;
             const card = document.createElement('div'); card.className = 'bg-[#1e1e1e] rounded-2xl overflow-hidden cursor-pointer game-card border border-[#333] hover:border-[#555] transition-colors p-1.5 flex flex-col justify-between';
-            card.innerHTML = '<div><div class="card-icon-box rounded-xl overflow-hidden" id="' + iid + '"><i class="fa-solid fa-gamepad" style="font-size:1.5rem;color:#444;"></i></div><div class="p-1.5 pb-0"><p class="font-bold text-xs line-clamp-2 leading-tight text-gray-200">' + game.name + '</p></div></div>';
-            fetchProxy('https://thumbnails.roblox.com/v1/places/gameicons?placeIds=' + placeId + '&size=150x150&format=Png&isCircular=false').then(d => {
-                const u = d?.data?.[0]?.imageUrl; const box = document.getElementById(iid);
-                if (u && box) { const tempImg = new Image(); tempImg.onload = () => { box.innerHTML = ''; const img = document.createElement('img'); img.src = u; img.alt = game.name; box.appendChild(img); }; tempImg.src = u; }
-            });
-            card.addEventListener('click', () => showGameDetail(game)); gamesGrid.appendChild(card);
+            
+            const u = iconMap[placeId] || '';
+            const imgHTML = u ? `<img src="${u}" alt="${game.name}" loading="lazy" referrerpolicy="no-referrer">` : `<i class="fa-solid fa-gamepad" style="font-size:1.5rem;color:#444;"></i>`;
+
+            card.innerHTML = `<div><div class="card-icon-box rounded-xl overflow-hidden">${imgHTML}</div><div class="p-1.5 pb-0"><p class="font-bold text-xs line-clamp-2 leading-tight text-gray-200">${game.name}</p></div></div>`;
+            card.addEventListener('click', () => showGameDetail(game)); 
+            gamesGrid.appendChild(card);
         });
-    } catch { gamesGrid.innerHTML = '<p class="col-span-full text-center py-12 text-gray-400 text-xs">Gagal memuat data populer.</p>'; }
+
+    } catch { gamesGrid.innerHTML = '<p class="col-span-full text-center py-12 text-gray-400 text-xs">Gagal memuat data populer. Sistem Proxy diblokir browser.</p>'; }
 }
 
 const handleSearch = debounce(searchGames, 450);
@@ -654,4 +741,3 @@ window._sliderEl = thumbSlider; loadPopularGames();
 </script>
 </body>
 </html>
-
